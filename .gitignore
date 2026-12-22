@@ -1,0 +1,82 @@
+# Dependencies
+node_modules/
+Mobile/node_modules/
+.pnp
+.pnp.js
+
+# Build & Bundle Outputs
+build/
+dist/
+out/
+.vite/
+server.js
+*.tsbuildinfo
+
+# Mobile / Expo & Native Artifacts
+.expo/
+Mobile/.expo/
+Mobile/dist/
+Mobile/web-build/
+Mobile/ios/
+Mobile/android/
+*.apk
+*.aab
+*.ipa
+
+# SQLite Databases & Journals
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# Environment & Secrets (only templates are tracked)
+.env
+.env.*
+!.env.example
+!Mobile/.env.example
+*firebase-adminsdk*.json
+*service-account*.json
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+
+# Automated Tests & Coverage
+coverage/
+.nyc_output/
+tests/.tmp/
+.tmp-ci-*
+test-results/
+playwright-report/
+
+# Logs, OS & Editor Junk
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+bun-debug.log*
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+*.swo
+
+# Local/private credentials that must never be committed
+secret_key.txt
+/secret_key.txt
+firebase-applet-config.json
+commands_usage.txt
+bun.lock
+AGENTS.md
+Media/
+docks/
+Media/*
+docks/*
+AI/
+AI/*

@@ -1,0 +1,48 @@
+{
+  "expo": {
+    "name": "RenalCare",
+    "slug": "renalcare-mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.renalcare.mobile",
+      "infoPlist": {
+        "NSCameraUsageDescription": "RenalCare uses your camera to scan food Nutrition Facts labels for potassium, phosphorus, and sodium checks.",
+        "UIBackgroundModes": [
+          "remote-notification"
+        ]
+      }
+    },
+    "android": {
+      "package": "com.renalcare.mobile",
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.POST_NOTIFICATIONS"
+      ]
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "name": "RenalCare Mobile"
+    },
+    "plugins": [
+      "expo-secure-store",
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "Allow RenalCare to take photos of Nutrition Facts labels."
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "color": "#005eb8",
+          "defaultChannel": "medication_reminders"
+        }
+      ],
+      "expo-asset"
+    ]
+  }
+}

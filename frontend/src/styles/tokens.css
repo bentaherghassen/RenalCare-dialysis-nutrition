@@ -1,0 +1,178 @@
+:root {
+  /* Brand & Interactive Accent */
+  --rc-primary: #005eb8;
+  --rc-primary-hover: #004990;
+  --rc-primary-active: #00376d;
+  --rc-primary-focus: #0066cc;
+  --rc-primary-tint: #eef5fc;
+  --rc-secondary-teal: #0f6e6e;
+  --rc-secondary-teal-tint: #eaf5f5;
+
+  /* Ink & Text */
+  --rc-ink: #16191d;
+  --rc-body: #1f242b;
+  --rc-body-muted: #4f5866;
+  --rc-text-subtle: #687385;
+  --rc-on-primary: #ffffff;
+  --rc-on-dark: #ffffff;
+
+  /* Surfaces & Backgrounds */
+  --rc-canvas: #ffffff;
+  --rc-canvas-warm: #f7f8fa;
+  --rc-surface-elevated: #ffffff;
+  --rc-surface-subtle: #f0f3f7;
+  --rc-surface-dark: #14181f;
+  --rc-surface-dark-elevated: #1d232d;
+
+  /* Borders & Dividers */
+  --rc-hairline: #d8dee6;
+  --rc-border-strong: #b8c2cf;
+  --rc-divider-soft: #eaedf2;
+
+  /* Semantic Status */
+  --rc-status-safe: #1b6b43;
+  --rc-status-safe-bg: #ecf7f1;
+  --rc-status-caution: #8a5300;
+  --rc-status-caution-bg: #fff6e5;
+  --rc-status-alert: #a62626;
+  --rc-status-alert-bg: #fdf0f0;
+  --rc-status-info: #005eb8;
+  --rc-status-info-bg: #eef5fc;
+
+  /* Radii */
+  --rc-radius-none: 0px;
+  --rc-radius-xs: 6px;
+  --rc-radius-sm: 8px;
+  --rc-radius-md: 12px;
+  --rc-radius-lg: 16px;
+  --rc-radius-xl: 20px;
+  --rc-radius-pill: 9999px;
+
+  /* Elevation */
+  --rc-shadow-card: 0 1px 3px rgba(22, 25, 29, 0.06), 0 1px 2px rgba(22, 25, 29, 0.04);
+  --rc-shadow-sticky: 0 4px 16px rgba(22, 25, 29, 0.08);
+  --rc-focus-ring: 0 0 0 3px rgba(0, 102, 204, 0.28);
+
+  /* Typography */
+  --rc-font-sans: "Inter", "Noto Sans Arabic", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+:root.dark {
+  color-scheme: dark;
+
+  /* Brand & Interactive Accent (High-contrast cool slate palette) */
+  --rc-primary: #4da3ff;
+  --rc-primary-hover: #70b5ff;
+  --rc-primary-active: #358ce8;
+  --rc-primary-focus: #60a5fa;
+  --rc-primary-tint: #13253b;
+  --rc-secondary-teal: #2dd4bf;
+  --rc-secondary-teal-tint: #102a2b;
+
+  /* Ink & Text */
+  --rc-ink: #f1f5f9;
+  --rc-body: #dce3ec;
+  --rc-body-muted: #a1aec0;
+  --rc-text-subtle: #8896aa;
+  --rc-on-primary: #091320;
+  --rc-on-dark: #ffffff;
+
+  /* Surfaces & Backgrounds */
+  --rc-canvas: #12171f;
+  --rc-canvas-warm: #0b0f14;
+  --rc-surface-elevated: #161d27;
+  --rc-surface-subtle: #1c2431;
+  --rc-surface-dark: #090c11;
+  --rc-surface-dark-elevated: #12171f;
+
+  /* Borders & Dividers */
+  --rc-hairline: #273244;
+  --rc-border-strong: #3b4b63;
+  --rc-divider-soft: #1f2937;
+
+  /* Semantic Status */
+  --rc-status-safe: #4ade80;
+  --rc-status-safe-bg: #10291d;
+  --rc-status-caution: #fbbf24;
+  --rc-status-caution-bg: #2a1f0d;
+  --rc-status-alert: #f87171;
+  --rc-status-alert-bg: #2e1518;
+  --rc-status-info: #60a5fa;
+  --rc-status-info-bg: #13253b;
+
+  /* Elevation */
+  --rc-shadow-card: 0 1px 3px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.03);
+  --rc-shadow-sticky: 0 4px 16px rgba(0, 0, 0, 0.45);
+  --rc-focus-ring: 0 0 0 3px rgba(77, 163, 255, 0.35);
+}
+
+@layer base {
+  html {
+    font-family: var(--rc-font-sans);
+    background-color: var(--rc-canvas-warm);
+    color: var(--rc-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--rc-canvas-warm);
+    color: var(--rc-body);
+    font-size: 17px;
+    line-height: 1.5;
+  }
+
+  html.dark body {
+    letter-spacing: 0.005em;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: none;
+    box-shadow: var(--rc-focus-ring);
+  }
+}
+
+.tabular-nums-strict {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  @page {
+    size: letter portrait;
+    margin: 0.55in;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #16191d !important;
+    font-size: 12pt !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  section,
+  article {
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "RenalCare",
+  "description": "Calm, high-legibility clinical and nutrition decision-support interface for chronic kidney disease (CKD), hemodialysis (HD), and peritoneal dialysis (PD) patients.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

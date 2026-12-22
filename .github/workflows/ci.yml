@@ -1,0 +1,78 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master, develop]
+  pull_request:
+    branches: [main, master, develop]
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality-and-tests:
+    name: Typecheck, Migrations, Tests & Web Build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Run TypeScript typecheck
+        run: npm run lint
+
+      - name: Verify native Node.js TS syntax on server files
+        run: find server -name '*.ts' -exec node --check {} +
+
+      - name: Verify SQLite migrations (up & status)
+        env:
+          DB_PATH: .tmp-ci-migrations.db
+        run: |
+          npm run db:migrate
+          npm run db:migrate:status
+          rm -f .tmp-ci-migrations.db*
+
+      - name: Run automated unit, DB & API tests
+        run: npm test
+
+      - name: Build production web bundle
+        run: npm run build
+
+      - name: Upload web build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: renalcare-dist
+          path: dist/
+          retention-days: 7
+
+  mobile-typecheck:
+    name: Mobile App TypeScript Check
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Mobile
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install Mobile dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Typecheck Mobile companion app
+        run: npm run typecheck

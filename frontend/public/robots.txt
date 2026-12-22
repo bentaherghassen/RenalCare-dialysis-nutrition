@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Allow: /about
+Allow: /pricing
+Allow: /privacy
+Allow: /terms
+Allow: /medical-notes
+Allow: /support
+Disallow: /api/
+
+Sitemap: /sitemap.xml
